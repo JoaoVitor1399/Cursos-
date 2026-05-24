@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos+ | Autenticação</title>
+    <!-- Carrega os dois arquivos de estilo para garantir que os layouts funcionem -->
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Garante que o que tiver 'hidden' suma de verdade na troca */
+        .form-wrapper.hidden {
+            display: none !important;
+        }
+        .form-wrapper.active {
+            display: block !important;
+        }
+        /* Ajuste para a caixinha de sucesso do seu colega se adaptar ao seu layout */
+        .mensagem-sucesso {
+            display: none;
+            background: #e6f4ea;
+            color: #137333;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        
+        <!-- LADO ESQUERDO: Sua barra lateral de marca -->
+        <div class="brand-side">
+            <div class="brand-logo">Cursos<span>+</span></div>
+            <h1>Aprenda com os melhores cursos online.</h1>
+            <p>Sua carreira decola aqui.</p>
+        </div>
+
+        <!-- LADO DIREITO: Formulários Alternáveis -->
+        <div class="form-side">
+            
+            <!-- 1. SEU FORMULÁRIO DE LOGIN -->
+            <div class="form-wrapper active" id="login-section">
+                <h2>Boas-vindas de volta!</h2>
+                <p class="subtitle">Insira suas credenciais para acessar sua conta.</p>
+
+                <form id="main-login-form">
+                    <div class="input-group">
+                        <label for="email-login">E-mail</label>
+                        <input type="email" id="email-login" placeholder="seu@email.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password-login">Senha</label>
+                        <input type="password" id="password-login" placeholder="••••••••" required>
+                    </div>
+
+                    <div class="form-actions">
+                        <label class="remember-me">
+                            <input type="checkbox"> Lembrar de mim
+                        </label>
+                        <a href="#" class="forgot-password">Esqueceu a senha?</a>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Entrar</button>
+                </form>
+
+                <div class="form-footer">
+                    Não tem uma conta? <a href="#" id="go-to-register">Cadastre-se</a>
+                </div>
+            </div>
+
+            <!-- 2. FORMULÁRIO DE CADASTRO DO SEU COLEGA (Adaptado ao seu layout) -->
+            <div class="form-wrapper hidden" id="register-section">
+                <h2>Crie sua conta</h2>
+                <p class="subtitle">Comece a transformar sua carreira hoje mesmo.</p>
+
+                <!-- Caixa de aviso de sucesso -->
+                <div id="alerta-sucesso" class="mensagem-sucesso">
+                    🎉 Cadastro realizado com sucesso! Redirecionando...
+                </div>
+
+                <form id="main-register-form">
+                    <div class="input-group">
+                        <label for="reg-name">Nome Completo</label>
+                        <input type="text" id="reg-name" placeholder="Seu nome completo" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="reg-email">E-mail</label>
+                        <input type="email" id="reg-email" placeholder="seu@email.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="reg-password">Senha</label>
+                        <input type="password" id="reg-password" placeholder="Crie uma senha forte" minlength="6" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="reg-confirm-password">Confirmar Senha</label>
+                        <input type="password" id="reg-confirm-password" placeholder="Repita a senha" required>
+                    </div>
+
+                    <div class="form-actions" style="margin-bottom: 20px;">
+                        <label class="remember-me" style="font-size: 13px;">
+                            <input type="checkbox" id="terms" required> Eu aceito os Termos de Uso.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Criar Conta</button>
+                </form>
+
+                <div class="form-footer">
+                    Já tem uma conta? <a href="#" id="go-to-login">Faça Login</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SCRIPT DE INTERAÇÃO E VALIDAÇÃO -->
+    <script>
+        // --- 1. LÓGICA DE ALTERNANTE DE TELAS (Transição suave) ---
+        const loginSection = document.getElementById('login-section');
+        const registerSection = document.getElementById('register-section');
+        const btnGoToRegister = document.getElementById('go-to-register');
+        const btnGoToLogin = document.getElementById('go-to-login');
+
+        btnGoToRegister.addEventListener('click', function(e) {
+            e.preventDefault();
+            loginSection.classList.remove('active');
+            loginSection.classList.add('hidden');
+            registerSection.classList.remove('hidden');
+            registerSection.classList.add('active');
+        });
+
+        btnGoToLogin.addEventListener('click', function(e) {
+            e.preventDefault();
+            registerSection.classList.remove('active');
+            registerSection.classList.add('hidden');
+            loginSection.classList.remove('hidden');
+            loginSection.classList.add('active');
+        });
+
+
+        // --- 2. LÓGICA DE CADASTRO DO SEU COLEGA (LocalStorage) ---
+        document.getElementById('main-register-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const nome = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const senha = document.getElementById('reg-password').value;
+            const confSenha = document.getElementById('reg-confirm-password').value;
+
+            if (senha !== confSenha) {
+                alert('Erro: As senhas não coincidem. Por favor, digite com atenção.');
+                return;
+            }
+
+            const usuarioExistente = localStorage.getItem(email);
+            if (usuarioExistente) {
+                alert('Este e-mail já está cadastrado em nossa plataforma!');
+                return;
+            }
+
+            const dadosUsuario = {
+                nomeCompleto: nome,
+                emailUsuario: email,
+                senhaUsuario: senha
+            };
+
+            localStorage.setItem(email, JSON.stringify(dadosUsuario));
+
+            document.getElementById('alerta-sucesso').style.display = 'block';
+            document.getElementById('main-register-form').reset();
+
+            // Após cadastrar com sucesso, aguarda e redireciona para a página de cursos
+            setTimeout(function() {
+                window.location.href = 'pagcursos.html';
+            }, 2000);
+        });
+
+
+        // --- 3. LÓGICA DE LOGIN (Conectando com o que foi salvo no cadastro) ---
+        document.getElementById('main-login-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const emailLogin = document.getElementById('email-login').value;
+            const passwordLogin = document.getElementById('password-login').value;
+
+            // Busca os dados cadastrados no LocalStorage pelo email
+            const usuarioArmazenado = localStorage.getItem(emailLogin);
+
+            if (!usuarioArmazenado) {
+                alert('Usuário não encontrado! Verifique o e-mail ou cadastre-se.');
+                return;
+            }
+
+            // Transforma o texto salvo de volta em objeto JavaScript
+            const dadosValidos = JSON.parse(usuarioArmazenado);
+
+            // Confere se a senha bate
+            if (dadosValidos.senhaUsuario === passwordLogin) {
+                alert(`Bem-vindo de volta, ${dadosValidos.nomeCompleto}!`);
+                window.location.href = 'pagcursos.html'; // Entra no site
+            } else {
+                alert('Senha incorreta! Tente novamente.');
+            }
+        });
+    </script>
+</body>
+</html>
