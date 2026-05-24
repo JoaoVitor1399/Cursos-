@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cursos+</title>
   <link rel="stylesheet" href="estilo1.css">
@@ -35,9 +36,16 @@
 
       <div class="actions">
         <input type="text" class="search" placeholder="Buscar cursos...">
-        <button class="btn btn-light">Entrar</button>
-        <!-- CONECTADO: Botão do menu modificado para abrir a tela de cadastro -->
-        <a href="cadastro.html" class="btn btn-dark">Cadastrar</a>
+        <!-- Estado: não logado -->
+        <div id="auth-buttons">
+          <a href="Login.html" class="btn btn-light">Entrar</a>
+          <a href="Login.html" class="btn btn-dark">Cadastrar</a>
+        </div>
+        <!-- Estado: logado -->
+        <div id="user-info" style="display:none; align-items:center; gap:10px;">
+          <span id="user-greeting" style="font-weight:bold; color:#333;"></span>
+          <button class="btn btn-light" id="btn-sair">Sair</button>
+        </div>
       </div>
     </div>
   </header>
@@ -216,29 +224,53 @@
   </footer>
 
   <script>
+    // Verifica se há usuário logado no localStorage
+    (function verificarLogin() {
+      const emailLogado = localStorage.getItem('usuarioLogado');
+      if (emailLogado) {
+        const dados = JSON.parse(localStorage.getItem(emailLogado));
+        if (dados) {
+          document.getElementById('auth-buttons').style.display = 'none';
+          const userInfo = document.getElementById('user-info');
+          userInfo.style.display = 'flex';
+          document.getElementById('user-greeting').textContent = 'Olá, ' + dados.nomeCompleto.split(' ')[0] + '!';
+        }
+      }
+      document.getElementById('btn-sair').addEventListener('click', function() {
+        localStorage.removeItem('usuarioLogado');
+        window.location.reload();
+      });
+    })();
+  </script>
+
+  <script>
     const cursos = [
       {
         titulo: "Desenvolvimento Web Completo",
         categoria: "Programação",
-        preco: "R$ 199",
+        preco: "R$ 199,90",
+        link: "curso-webdev.html",
         imagem: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop"
       },
       {
         titulo: "UI/UX Design do Básico ao Avançado",
         categoria: "Design",
-        preco: "R$ 149",
+        preco: "R$ 149,90",
+        link: "curso-uiux.html",
         imagem: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop"
       },
       {
         titulo: "Marketing Digital e Mídias Sociais",
         categoria: "Marketing",
-        preco: "R$ 179",
+        preco: "R$ 179,90",
+        link: "curso-marketing.html",
         imagem: "https://images.unsplash.com/photo-1557838923-2985c318be48?q=80&w=1200&auto=format&fit=crop"
       },
       {
         titulo: "Python para Data Science",
         categoria: "Tecnologia",
-        preco: "R$ 249",
+        preco: "R$ 249,90",
+        link: "curso-python.html",
         imagem: "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?q=80&w=1200&auto=format&fit=crop"
       }
     ];
@@ -257,7 +289,7 @@
 
             <div class="card-footer">
               <span class="price">${curso.preco}</span>
-              <button class="btn btn-dark">Ver Curso</button>
+              <a href="${curso.link}" class="btn btn-dark" style="text-decoration:none;">Ver Curso</a>
             </div>
           </div>
         </div>

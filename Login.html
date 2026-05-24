@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cursos+ | Autenticação</title>
     <!-- Carrega os dois arquivos de estilo para garantir que os layouts funcionem -->
     <link rel="stylesheet" href="estilo.css">
@@ -176,6 +177,7 @@
             };
 
             localStorage.setItem(email, JSON.stringify(dadosUsuario));
+            localStorage.setItem('usuarioLogado', email);
 
             document.getElementById('alerta-sucesso').style.display = 'block';
             document.getElementById('main-register-form').reset();
@@ -207,6 +209,7 @@
 
             // Confere se a senha bate
             if (dadosValidos.senhaUsuario === passwordLogin) {
+                localStorage.setItem('usuarioLogado', emailLogin);
                 alert(`Bem-vindo de volta, ${dadosValidos.nomeCompleto}!`);
                 window.location.href = 'pagcursos.html'; // Entra no site
             } else {
